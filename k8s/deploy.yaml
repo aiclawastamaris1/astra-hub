@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: astra-hub
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: astra-hub-html
+  namespace: astra-hub
+data: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: astra-hub
+  namespace: astra-hub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: astra-hub
+  template:
+    metadata:
+      labels:
+        app: astra-hub
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits:    { memory: 32Mi }
+      volumes:
+        - name: html
+          configMap:
+            name: astra-hub-html
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: astra-hub
+  namespace: astra-hub
+spec:
+  selector:
+    app: astra-hub
+  ports:
+    - port: 80
+      targetPort: 80

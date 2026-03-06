@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Hub — astramarisclient.com</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a; color: #f1f5f9; min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e293b 100%);
+      padding: 56px 32px 40px; text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+    .header h1 { font-size: 2.8rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .header p  { color: #a5b4fc; font-size: 1.1rem; }
+    .updated   { color: #475569; font-size: 11px; margin-top: 6px; }
+    .main { max-width: 1400px; margin: 0 auto; padding: 48px 32px; }
+    .section { margin-bottom: 52px; }
+    .section-title {
+      font-size: 1.3rem; font-weight: 700; color: #a5b4fc;
+      border-bottom: 1px solid #334155; padding-bottom: 12px;
+      margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+      padding: 20px; transition: border-color .2s, transform .2s;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .card:hover { border-color: #6366f1; transform: translateY(-3px); }
+    .card-icon  { font-size: 30px; margin-bottom: 10px; }
+    .card-name  { font-weight: 700; font-size: 15px; color: #f1f5f9; margin-bottom: 4px; }
+    .card-desc  { color: #94a3b8; font-size: 12px; margin-bottom: 14px; line-height: 1.5; }
+    .badges     { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      padding: 2px 8px; border-radius: 9999px; font-size: 10px;
+      font-weight: 700; color: #000;
+    }
+    .synced     { background: #22c55e; }
+    .progressing{ background: #3b82f6; }
+    .degraded   { background: #ef4444; }
+    .healthy    { background: #22c55e; }
+    .empty      { color: #475569; font-style: italic; padding: 16px 0; font-size: 14px; }
+    code        { color: #67e8f9; font-family: monospace; font-size: 12px; }
+    .docs       {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+      padding: 28px; line-height: 1.8;
+    }
+    .docs h3    { color: #a5b4fc; font-size: 14px; font-weight: 700; margin-bottom: 8px; margin-top: 20px; }
+    .docs h3:first-child { margin-top: 0; }
+    .docs p     { color: #94a3b8; font-size: 13px; }
+    .status-bar {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 10px 16px; font-size: 12px; color: #64748b;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 32px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>⎈ DevOps Hub</h1>
+    <p>astramarisclient.com infrastructure</p>
+    <div class="updated" id="updated">Syncing...</div>
+  </div>
+
+  <div class="main">
+    <div class="status-bar">
+      <div class="dot"></div>
+      Cluster online · k3s on ubuntu-server-02 · Cilium CNI · ArgoCD GitOps
+    </div>
+
+    <div class="section">
+      <div class="section-title">🛠️ DevOps Tools</div>
+      <div class="grid" id="devops-grid">
+        <!-- populated by generator -->
+        <a class="card" href="https://argocd.astramarisclient.com" target="_blank">
+          <div class="card-icon">🔄</div>
+          <div class="card-name">ArgoCD</div>
+          <div class="card-desc">GitOps deployments — sync state for all cluster apps</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+        <a class="card" href="https://grafana.astramarisclient.com" target="_blank">
+          <div class="card-icon">📊</div>
+          <div class="card-name">Grafana</div>
+          <div class="card-desc">Metrics dashboards — Prometheus + Loki datasources</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+        <a class="card" href="https://prometheus.astramarisclient.com" target="_blank">
+          <div class="card-icon">🔥</div>
+          <div class="card-name">Prometheus</div>
+          <div class="card-desc">Metrics scraping — 7d retention, 15GB cap</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+        <a class="card" href="https://hubble.astramarisclient.com" target="_blank">
+          <div class="card-icon">🌐</div>
+          <div class="card-name">Hubble</div>
+          <div class="card-desc">Network observability — Cilium L7 flow visibility</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+        <a class="card" href="https://headlamp.astramarisclient.com" target="_blank">
+          <div class="card-icon">⎈</div>
+          <div class="card-name">Headlamp</div>
+          <div class="card-desc">Kubernetes dashboard — workloads, pods, events</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+        <a class="card" href="https://langfuse.astramarisclient.com" target="_blank">
+          <div class="card-icon">🤖</div>
+          <div class="card-name">Langfuse</div>
+          <div class="card-desc">LLM observability — traces, sessions, cost tracking</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+        <a class="card" href="https://keycloak.astramarisclient.com" target="_blank">
+          <div class="card-icon">🔐</div>
+          <div class="card-name">Keycloak</div>
+          <div class="card-desc">Identity & SSO — Google OAuth, astra realm</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+        <a class="card" href="https://devops.astramarisclient.com" target="_blank">
+          <div class="card-icon">🏠</div>
+          <div class="card-name">This Page</div>
+          <div class="card-desc">DevOps Hub — dynamic version with live ArgoCD status</div>
+          <div class="badges"><span class="badge synced">Synced</span><span class="badge healthy">Healthy</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🌍 Client Apps</div>
+      <div id="client-grid" class="grid">
+        <div class="empty">No client apps added yet. Tag an ArgoCD Application with <code>devops-hub/section: client</code> to add it here automatically.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📋 Infrastructure Overview</div>
+      <div class="docs">
+        <h3>Cluster</h3>
+        <p>Single-node k3s · <code>ubuntu-server-02</code> (192.168.10.7 / 100.116.255.97 Tailscale)<br>
+        CNI: Cilium 1.17.2 with kube-proxy replacement + Gateway API<br>
+        Ingress: Cilium Gateway → Cloudflare Tunnel <code>f48eb751</code><br>
+        GitOps: ArgoCD app-of-apps · repo <code>aiclawastamaris1/argo-infra</code></p>
+
+        <h3>Auth</h3>
+        <p>SSO: Keycloak 26 + Google OAuth · realm <code>astra</code><br>
+        All devops tools protected · client apps optionally open</p>
+
+        <h3>Monitoring Stack</h3>
+        <p>Prometheus (7d / 15GB) · Loki (7d / 10GB) · Promtail · OTEL Collector → Langfuse</p>
+
+        <h3>Adding a Client App to This Dashboard</h3>
+        <p>In <code>argo-infra/apps/your-app.yaml</code>, add labels:<br>
+        <code>devops-hub/section: client</code><br>
+        <code>devops-hub/url: "https://your-app.astramarisclient.com"</code><br>
+        <code>devops-hub/icon: "🚀"</code> · <code>devops-hub/desc: "Description"</code></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('updated').textContent =
+      'Last loaded: ' + new Date().toUTCString();
+  </script>
+</body>
+</html>
