@@ -7,4 +7,4 @@ configMapGenerator:
     namespace: astra-hub
     behavior: merge
     files:
-      - ../index.html
+      - index.html
